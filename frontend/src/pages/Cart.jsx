@@ -27,7 +27,7 @@ export default function Cart() {
   const [deleteIndex, setDeleteIndex] = useState(null);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
-  const [payment, setPayment] = useState("UPI");
+  const [payment, setPayment] = useState("COD");
   const navigate = useNavigate();
 
   // -------- PRICE CALCULATION --------
@@ -41,7 +41,7 @@ export default function Cart() {
   }, [cart, user]);
 
   const allCodAvailable = cart?.every((item) => item.product.COD);
-  const discount = payment === "UPI" ? totalPrice * 0.01 : 0;
+  const discount = 0//payment === "UPI" ? totalPrice * 0.01 : 0; disable-1
   const finalAmount = totalPrice - discount;
 
   useEffect(() => {
@@ -128,6 +128,7 @@ export default function Cart() {
 
     // ✅ Razorpay flow
     if (payment === "UPI") {
+      return; //disable-1
       try {
         const orderCreated = await createOrder(cart, { phone, location, pincode });
         if (!orderCreated) return;
@@ -136,7 +137,7 @@ export default function Cart() {
           key: import.meta.env.VITE_RAZORPAY_KEY_ID,
           amount: orderCreated.amount, // in paise
           currency: "INR",
-          name: "DEVI SNACKS",
+          name: "Mon2Bite",
           description: "Order Payment",
           order_id: orderCreated.orderId,
           //razorpay_order_id, razorpay_payment_id, razorpay_signature
@@ -336,7 +337,7 @@ export default function Cart() {
           <span>Total Price:</span>
           <span>₹{totalPrice.toFixed(2)}</span>
         </div>
-        {payment === "UPI" && (
+        {/* {payment === "UPI" && (
           <p className="text-green-600 text-sm">🎉 You get 1% off on UPI payment!</p>
         )}
         {discount > 0 && (
@@ -344,14 +345,14 @@ export default function Cart() {
             <span>Discount:</span>
             <span>-₹{discount.toFixed(2)}</span>
           </div>
-        )}
+        {/* )} */}{ /*disable-1 */}
         <div className="flex justify-between font-semibold text-lg border-t pt-2">
           <span>Final Amount:</span>
           <span>₹{finalAmount.toFixed(2)}</span>
         </div>
 
         <div className="flex flex-col gap-2 mt-2">
-          <label className="flex items-center gap-2">
+          {/* <label className="flex items-center gap-2">
             <input
               type="radio"
               name="payment"
@@ -359,7 +360,7 @@ export default function Cart() {
               onChange={() => setPayment("UPI")}
             />
             <span>UPI (1% off)</span>
-          </label>
+          </label> */}{/*disable-1*/}
           {allCodAvailable && (
             <label className="flex items-center gap-2">
               <input

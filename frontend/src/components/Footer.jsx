@@ -6,7 +6,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-6 py-8 grid md:grid-cols-3 gap-6 items-start">
         {/* Brand */}
         <div>
-          <h1 className="text-2xl font-bold mb-2">DEVI SNACKS</h1>
+          <h1 className="text-2xl font-bold mb-2">Mon2Bite</h1>
           <p className="text-sm">
             Delicious snacks delivered to your doorstep. Taste the magic of flavor!
           </p>
@@ -18,7 +18,7 @@ export default function Footer() {
           <ul className="space-y-2">
             <li className="flex items-center gap-2 cursor-pointer">
               <Mail className="text-[rgb(221,3,3)] w-5 h-5" />
-              <a href="mailto:shreedevisnacks@gmail.com">shreedevisnacks@gmail.com</a>
+              <a href="mailto:mon2bites@gmail.com">mon2bite@gmail.com</a>
             </li>
             <li className="flex items-center gap-2 cursor-pointer">
               <Phone className="text-[rgb(221,3,3)] w-5 h-5" />
@@ -40,7 +40,7 @@ export default function Footer() {
 
       {/* Bottom Bar */}
       <div className="bg-[rgb(221,3,3)] text-center py-3 text-sm">
-        &copy; {new Date().getFullYear()} DEVI SNACKS. All rights reserved.
+        &copy; {new Date().getFullYear()} Mon2Bite. All rights reserved.
       </div>
     </footer>
   );
