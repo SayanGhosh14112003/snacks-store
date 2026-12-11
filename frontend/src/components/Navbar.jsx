@@ -40,10 +40,31 @@ export default function Navbar() {
     <nav className="w-full bg-[rgb(250,129,47)] shadow-lg sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-3 flex items-center justify-between">
         {/* Logo */}
-        <h1 className="text-[rgb(254,243,226)] text-2xl font-extrabold tracking-wide">
-          DEVI <span className="text-[rgb(255,213,140)]">SNACKS</span>
-        </h1>
-
+       <img
+  src="/mon2bite.jpg"
+  alt="Mon2Bite"
+  style={{
+    width: "150px",
+    height: "52px",
+    objectFit: "contain",
+    objectPosition: "center",
+    display: "block",
+    padding: "4px 8px",
+    background: "rgba(255,255,255,0.95)",
+    borderRadius: "12px",
+    boxShadow: "0 3px 12px rgba(100, 40, 0, 0.15)",
+    transition: "all 0.3s ease",
+    cursor: "pointer"
+  }}
+  onMouseEnter={(e) => {
+    e.currentTarget.style.transform = "scale(1.05)";
+    e.currentTarget.style.boxShadow = "0 5px 16px rgba(100, 40, 0, 0.22)";
+  }}
+  onMouseLeave={(e) => {
+    e.currentTarget.style.transform = "scale(1)";
+    e.currentTarget.style.boxShadow = "0 3px 12px rgba(100, 40, 0, 0.15)";
+  }}
+/>
         {/* Desktop Links */}
         <div className="hidden md:flex items-center gap-4 font-semibold">
           <NavLink to="/" className={linkClass}>
