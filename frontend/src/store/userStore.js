@@ -2,7 +2,7 @@ import toast from "react-hot-toast";
 import axios from "../config/axios";
 import { create } from "zustand";
 
- const baseURL = import.meta.env.VITE_API_URL || "/api";
+ const baseURL = 'https://snacks-store-1.onrender.com/api' || "/api";
 
 const useUserStore = create((set) => ({
   user: null,

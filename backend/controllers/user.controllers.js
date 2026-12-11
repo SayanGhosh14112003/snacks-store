@@ -30,7 +30,7 @@ const generateWelcomeEmail = (name) => `
 <div style="font-family: Arial, sans-serif; max-width:600px; margin:auto; padding:20px; background:#f9f9f9; border-radius:8px; border:1px solid #eee;">
   <h2 style="color:#333;">🎉 Welcome to Snacks Store, ${name}!</h2>
   <p style="color:#555;">Your account has been successfully verified. Start exploring our delicious snacks today!</p>
-  <p style="color:#999; font-size:12px;">&copy; 2025 Devi Snacks . All rights reserved.</p>
+  <p style="color:#999; font-size:12px;">&copy; 2026 Mon2Bite . All rights reserved.</p>
 </div>
 `;
 

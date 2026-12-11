@@ -15,7 +15,7 @@ const sendMail = (to, subject, html) => {
         {
           From: {
             Email: process.env.MAIL_USER || "sayanvk90@gmail.com", // sender email
-            Name: "DEVI SNACKS"
+            Name: "Mon2Bite"
           },
           To: [
             {

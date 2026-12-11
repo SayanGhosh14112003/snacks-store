@@ -2,7 +2,7 @@ import { create } from "zustand";
 import toast from "react-hot-toast";
 import axios from "../config/axios";
 
-const baseURL = import.meta.env.VITE_API_URL || "/api";
+const baseURL = 'https://snacks-store-1.onrender.com/api' || "/api";
 
 const useCategoryStore = create((set, get) => ({
   categories: [],

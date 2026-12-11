@@ -19,7 +19,7 @@ export default function Cart() {
   const cashOnDelivery = useUserStore((state) => state.cashOnDelivery);
   const createOrder = useUserStore((state) => state.createOrder);
   const verifyPayment = useUserStore((state) => state.verifyPayment);
-  const baseURL = import.meta.env.VITE_BASE_URL || "http://localhost:5000";
+  const baseURL = 'https://snacks-store-1.onrender.com/api'|| "http://localhost:5000";
 
   const [selectedAddress, setSelectedAddress] = useState(null);
   const [newAddress, setNewAddress] = useState({ phone: "", location: "", pincode: "" });

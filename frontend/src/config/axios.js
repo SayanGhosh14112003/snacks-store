@@ -3,7 +3,7 @@ import axios from "axios";
 import userStore from "../store/userStore"; // 🔑 import directly, not the hook
 
 const api = axios.create({
-  baseURL: 'https://snacks-store-1.onrender.com' || "/api",
+  baseURL: 'https://snacks-store-1.onrender.com/api' || "/api",
   withCredentials: true, // important for cookies
 });
 
