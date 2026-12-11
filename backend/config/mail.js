@@ -1,33 +1,40 @@
-import nodemailer from 'nodemailer';
+import Mailjet from 'node-mailjet';
 
-const sendMail = (to, subject, htmlContent) => {
-  // create transporter
-  const transporter = nodemailer.createTransport({
-    host: 'smtp-relay.brevo.com', // Brevo SMTP host
-    port: 587,                    // port for TLS
-    secure: false,                // false for port 587
-    auth: {
-      user: process.env.MAIL_USER,     // Brevo verified email
-      pass: process.env.MAIL_PASSWORD, // Brevo SMTP key
-    },
-  });
+// Connect to Mailjet with your API keys
+const mailjet = Mailjet.apiConnect(
+  process.env.MJ_APIKEY_PUBLIC,
+  process.env.MJ_APIKEY_PRIVATE
+);
 
-  // mail options
-  const mailOptions = {
-    from: `sayanvk90@gmail.com`, // must match verified email
-    to,
-    subject,
-    html: htmlContent,
-  };
+// Define sendMail function
+const sendMail = (to, subject, html) => {
+  const request = mailjet
+    .post('send', { version: 'v3.1' })
+    .request({
+      Messages: [
+        {
+          From: {
+            Email: process.env.MAIL_USER || "sayanvk90@gmail.com", // sender email
+            Name: "DEVI SNACKS"
+          },
+          To: [
+            {
+              Email: to, // recipient email
+            }
+          ],
+          Subject: subject,
+          HTMLPart: html
+        }
+      ]
+    });
 
-  // send email
-  transporter.sendMail(mailOptions, (error, info) => {
-    if (error) {
-      console.error('❌ Email sending failed:', error.message);
-    } else {
-      console.log('✅ Email sent:', info.response);
-    }
-  });
+  request
+    .then(result => {
+      console.log("Mail sent successfully:", result.body);
+    })
+    .catch(err => {
+      console.error("Mail sending error:", err.statusCode, err.message);
+    });
 };
 
 export default sendMail;
