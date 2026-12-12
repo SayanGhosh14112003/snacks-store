@@ -11,10 +11,12 @@ export default function Home() {
         {/* Hero Text */}
         <div className="text-center mb-10">
           <h1 className="text-4xl md:text-5xl font-extrabold mb-4 text-gradient-animate">
-            Welcome to the Snacks Store!
+            Welcome to Mon2Bite™!
           </h1>
           <p className="text-lg md:text-xl text-[rgb(60,30,10)]">
-            Your one-stop shop for all your snack needs.
+            Goodness for Your Health, in Every Bite.
+            Discover a delicious world of Indian snacks, traditional treats and everyday favourites. From crispy chips to tasty namkeen and traditional sweets, explore a variety of flavours with Mon2Bite™.
+
           </p>
         </div>
 

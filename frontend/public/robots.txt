@@ -1,4 +1,14 @@
+
 User-agent: *
 Allow: /
+
+Disallow: /admin
+Disallow: /cart
+Disallow: /orders
+Disallow: /account
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password/
 
 Sitemap: https://mon2bite.com/sitemap.xml
