@@ -111,6 +111,7 @@ export default function Cart() {
   // -------- CHECKOUT --------
   const handleCheckout = async () => {
     if (!selectedAddress) return toast.error("Please select a delivery address");
+    if(!cart.length) return  toast.error("No item found");
     const { phone, location, pincode } = user.addresses.find(
       (addr) => addr._id === selectedAddress
     );
