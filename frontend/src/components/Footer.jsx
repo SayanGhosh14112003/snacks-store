@@ -18,7 +18,7 @@ export default function Footer() {
           <ul className="space-y-2">
             <li className="flex items-center gap-2 cursor-pointer">
               <Mail className="text-[rgb(221,3,3)] w-5 h-5" />
-              <a href="mailto:mon2bites@gmail.com">mon2bite@gmail.com</a>
+              <a href="mailto:mon2bite@gmail.com">mon2bite@gmail.com</a>
             </li>
             <li className="flex items-center gap-2 cursor-pointer">
               <Phone className="text-[rgb(221,3,3)] w-5 h-5" />

@@ -153,8 +153,8 @@ export const forgetPassword = async (req, res) => {
     userExists.FORGET_PASSWORD_EXPIRY = new Date(Date.now() + 15 * 60 * 1000);
     await userExists.save();
 
-    const link = `https://devi-snacks.netlify.app/reset-password/${rawToken}`;
-    await sendMail(email, "Reset Password", generateResetPasswordEmail(link));
+    const link = `https://mon2bite.com/reset-password/${rawToken}`;
+    sendMail(email, "Reset Password", generateResetPasswordEmail(link));
     return res.status(200).json({ success: true, message: "Reset password link sent to email" });
   } catch (err) {
     res.status(err.status || 500).json({ success: false, message: err.message || "Something went wrong" });

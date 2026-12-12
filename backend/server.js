@@ -19,7 +19,7 @@ dotenv.config();
 const app=express({limit:"10mb"});
 const PORT=process.env.PORT || 5000;
 app.use(cors({
-  origin: ["https://mon2bite.netlify.app","https://mon2bite.com"],
+  origin: ["https://mon2bite.com"],
   credentials: true,
 }));
 app.use(cookieParser());

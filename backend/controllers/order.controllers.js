@@ -54,7 +54,7 @@ export const sendOrderReceipt = async (user, order) => {
       Pincode: ${order.address.pincode}<br>
       Phone: ${order.address.phone}
     </p>
-    <p style="color:#999; font-size:12px;">&copy; 2025 Mon2Bite. All rights reserved.</p>
+    <p style="color:#999; font-size:12px;">&copy; 2026 Mon2Bite. All rights reserved.</p>
   </div>
   `;
 
@@ -111,7 +111,7 @@ export const sendOrderConfirmationMail = async (user, order) => {
       Phone: ${order.address.phone}
     </p>
 
-    <p style="color:#999; font-size:12px; margin-top:20px;">&copy; 2025 DEVI SNACKS. All rights reserved.</p>
+    <p style="color:#999; font-size:12px; margin-top:20px;">&copy; 2026 Mon2Bite. All rights reserved.</p>
   </div>
   `;
 
